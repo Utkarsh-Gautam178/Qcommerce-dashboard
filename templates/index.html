@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q-Commerce KPI Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Q-Commerce KPI Dashboard</h1>
+    <span id="lastUpdated" class="muted"></span>
+  </div>
+  <div id="uploadBar" class="upload-bar">
+    <label class="upload-btn">
+      <span id="uploadBtnLabel">Upload Excel</span>
+      <input type="file" id="fileInput" accept=".xlsx,.xlsm" hidden>
+    </label>
+    <span id="uploadError" class="upload-error"></span>
+  </div>
+  <div class="period-toggle" role="tablist" aria-label="Period type">
+    <button class="toggle-btn active" data-period="Weekly">Weekly</button>
+    <button class="toggle-btn" data-period="Monthly">Monthly</button>
+  </div>
+</header>
+
+<div id="emptyState" class="empty-state">
+  <h2>Upload your Q-Commerce dashboard workbook</h2>
+  <p class="muted">
+    Expects the standard template: a "Dynamic chart" sheet and a "Period_Summary" sheet.
+    Your file is processed in memory to render this dashboard and isn't stored permanently.
+  </p>
+  <label class="upload-btn upload-btn-large">
+    <span>Choose .xlsx file</span>
+    <input type="file" id="fileInputLarge" accept=".xlsx,.xlsm" hidden>
+  </label>
+  <p id="emptyStateError" class="upload-error"></p>
+</div>
+
+<main id="dashboardMain" hidden>
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Current vs Previous Period</h2>
+      <span id="periodRangeLabel" class="muted"></span>
+    </div>
+    <div class="table-scroll">
+      <table id="comparisonTable" class="comparison-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header controls-row">
+      <h2>Trend Explorer</h2>
+      <div class="controls">
+        <label>Period Type
+          <select id="ctrlPeriodType">
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+          </select>
+        </label>
+        <label>Platform
+          <select id="ctrlPlatform"></select>
+        </label>
+        <label>KPI
+          <select id="ctrlKpi"></select>
+        </label>
+      </div>
+    </div>
+
+    <div id="kpiCards" class="kpi-cards"></div>
+
+    <div class="chart-wrap">
+      <canvas id="trendChart" height="90"></canvas>
+    </div>
+    <div class="slider-row">
+      <span class="muted">Window</span>
+      <input type="range" id="windowSlider" min="0" max="0" value="0" step="1">
+      <span id="windowLabel" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Full Period History</h2>
+    </div>
+    <div class="table-scroll">
+      <table id="historyTable" class="history-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
